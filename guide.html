@@ -10,21 +10,41 @@
     
     <style>
         body {
-            background-color: #f4f7f6;
-            font-family: system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(103,87,217,.08), transparent 24rem),
+                #f7f8fa;
+            color: #1f2937;
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+        }
+        .navbar {
+            background: rgba(255,255,255,.92) !important;
+            border-bottom: 1px solid #e8e9ed;
+            backdrop-filter: blur(14px);
+        }
+        .navbar-brand { color: #1f2937 !important; }
+        .navbar .btn-outline-light {
+            color: #5546c1;
+            border-color: #dedafb;
+            background: #efedff;
+        }
+        .navbar .btn-outline-light:hover {
+            color: #5546c1;
+            border-color: #cfcafb;
+            background: #e8e5ff;
         }
         .step-card {
             border: none;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e8e9ed;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(31,41,55,.05);
             transition: transform 0.2s ease;
             margin-bottom: 20px;
         }
         .step-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
         }
         .step-number {
-            background-color: #0d6efd;
+            background: linear-gradient(135deg, #7968e8, #5546c1);
             color: white;
             width: 40px;
             height: 40px;

@@ -13,69 +13,86 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
     <meta name="theme-color" content="#212529">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="fav/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="fav/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="fav/favicon-16x16.png">
     <link rel="manifest" href="site.webmanifest">
 </head>
 <body>
 
 <div class="chat-container">
-    <nav class="navbar navbar-dark bg-dark px-4 shadow-sm">
-        <div class="d-flex align-items-center gap-3">
-            <button class="btn btn-outline-light btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#historySidebar">
-                📜 History
+    <nav class="navbar app-navbar px-3 px-lg-4">
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+            <button class="icon-btn history-trigger" type="button" data-bs-toggle="offcanvas" data-bs-target="#historySidebar" aria-label="Open chat history" title="Chat history">
+                <i class="bi bi-layout-sidebar"></i>
+                <span class="d-none d-sm-inline">History</span>
             </button>
-            <a class="navbar-brand fw-bold mb-0" href="#">✨ AuraChat</a>
+            <a class="navbar-brand app-brand mb-0" href="#" aria-label="AuraChat home">
+                <span class="brand-mark"><i class="bi bi-stars"></i></span>
+                <span>AuraChat</span>
+            </a>
         </div>
         
-        <div class="d-flex align-items-center gap-3">
-            
-            <a href="guide.html" class="text-white text-decoration-none small border border-light p-1 rounded-1">📖 Guide</a>
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+            <a href="guide.html" class="icon-btn guide-link" title="Getting started guide">
+                <i class="bi bi-book"></i>
+                <span class="d-none d-md-inline">Guide</span>
+            </a>
             <span id="statusBadge" class="badge bg-warning text-dark">Waiting for Model...</span>
-            <label for="modelFileInput" class="btn btn-outline-light btn-sm mb-0" id="uploadBtnLabel">
-                <i class="bi bi-upload"></i> Model
+            <label for="modelFileInput" class="icon-btn model-trigger mb-0" id="uploadBtnLabel" title="Load a LiteRT model">
+                <i class="bi bi-upload"></i>
+                <span class="d-none d-sm-inline">Model</span>
             </label>
             <input type="file" id="modelFileInput" accept=".litertlm">
         </div>
     </nav>
 
-    <div class="offcanvas offcanvas-start bg-dark text-light" tabindex="-1" id="historySidebar">
-        <div class="offcanvas-header border-bottom border-secondary">
-            <h5 class="offcanvas-title fw-bold">Recent Chats (Max 20)</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-focus="false" data-bs-dismiss="offcanvas"></button>
+    <div class="offcanvas offcanvas-start history-sidebar" tabindex="-1" id="historySidebar" aria-labelledby="historySidebarLabel">
+        <div class="offcanvas-header history-header">
+            <div>
+                <p class="sidebar-eyebrow mb-1">Your workspace</p>
+                <h5 class="offcanvas-title fw-semibold" id="historySidebarLabel">Recent chats</h5>
+            </div>
+            <button type="button" class="icon-btn sidebar-close" data-bs-focus="false" data-bs-dismiss="offcanvas" aria-label="Close chat history">
+                <i class="bi bi-x-lg"></i>
+            </button>
         </div>
-        <div class="offcanvas-body p-2">
-            <div class="d-grid gap-2 my-1">
-                <button class="btn btn-outline-primary btn-block" onclick="startNewChat()">
-                    <i class="bi bi-plus-circle"></i> New Chat
+        <div class="offcanvas-body history-body">
+            <div class="d-grid mb-3">
+                <button class="new-chat-btn" onclick="startNewChat()">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>New chat</span>
                 </button>
             </div>
-            <div class="list-group list-group-flush" id="sessionList">
-                </div>
+            <p class="history-label mb-2">Recent conversations</p>
+            <div class="session-list" id="sessionList"></div>
         </div>
     </div>
 
     <div class="chat-body" id="chatBox">
         <div class="message msg-system" id="initMessage">
-            Welcome to AuraChat! Please add the gemma-4-E2B.litertlm file or select a past chat from History to begin.
+            <div class="welcome-mark"><i class="bi bi-stars"></i></div>
+            <h1>How can I help?</h1>
+            <p>Load your local Gemma model, or open a previous conversation from History.</p>
         </div>
     </div>
 
-    <div class="input-area pb-1">
-        <div class="input-group">
-            <textarea id="userInput" class="form-control" rows="1" placeholder="Type your message here..."></textarea>
-            <button class="btn btn-primary px-4" id="sendBtn">
-                <i class="bi bi-send"></i>
+    <div class="input-area">
+        <div class="composer">
+            <textarea id="userInput" class="form-control" rows="1" placeholder="Message AuraChat..." aria-label="Message AuraChat"></textarea>
+            <button class="send-btn" id="sendBtn" aria-label="Send message" title="Send message">
+                <i class="bi bi-arrow-up"></i>
             </button>
         </div>
-        <p class="mb-0" style="text-align:center; font-family:Arial, sans-serif; color:#555;">
-            Made with ❤️ by 
+        <p class="privacy-note mb-0">
+            <i class="bi bi-lock-fill"></i>
+            <span>Private &amp; local</span>
+            <span class="credit-divider">•</span>
+            Made by
             <a href="https://monu-shaw.github.io/portfolio/" target="_blank" rel="noopener noreferrer"
-                style="color:inherit; font-weight:bold; text-decoration:none;">
-                <strong> Monu</strong>
+                class="credit-link">
+                Monu
             </a>
-            
         </p>
     </div>
 </div>

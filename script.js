@@ -10,9 +10,18 @@ const chatBox = document.getElementById('chatBox');
 const userInput = document.getElementById('userInput');
 const sendBtn = document.getElementById('sendBtn');
 const statusBadge = document.getElementById('statusBadge');
-const initMessage = document.getElementById('initMessage');
 const modelFileInput = document.getElementById('modelFileInput');
 const sessionList = document.getElementById('sessionList');
+
+function renderWelcomeScreen() {
+    chatBox.innerHTML = `
+        <div class="message msg-system" id="initMessage">
+            <div class="welcome-mark"><i class="bi bi-stars"></i></div>
+            <h1>How can I help?</h1>
+            <p>Load your local Gemma model, or open a previous conversation from History.</p>
+        </div>
+    `;
+}
 
 
 // 1. High-Intent Triggers: Words that almost always imply real-time web dependency
@@ -166,7 +175,6 @@ function saveMessage(sessionId, role, text) {
 // Load historical messages into active view window
 function loadSessionMessages(sessionId) {
     chatBox.innerHTML = '';
-    initMessage.style.display = 'none';
     
     const transaction = db.transaction(["messages"], "readonly");
     const index = transaction.objectStore("messages").index("sessionId");
@@ -311,7 +319,8 @@ async function handleSend() {
         // Take the first 25 characters of the prompt as the conversation title
         const sessionTitle = text.length > 25 ? text.substring(0, 25) + "..." : text;
         await saveSessionMeta(currentSessionId, sessionTitle);
-        initMessage.style.display = 'none';
+        const welcomeMessage = document.getElementById('initMessage');
+        if (welcomeMessage) welcomeMessage.style.display = 'none';
     }
 
     // 1. Inject the System Prompt instructions implicitly
@@ -417,8 +426,7 @@ async function handleSend() {
 // Global scope access hooks for inline window layout interactions
 window.startNewChat = () => {
     currentSessionId = null;
-    chatBox.innerHTML = '';
-    initMessage.style.display = 'block';
+    renderWelcomeScreen();
     renderSidebarSessions();
 };
 

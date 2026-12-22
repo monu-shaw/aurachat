@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aurachat-ui-cache-v1';
+const CACHE_NAME = 'aurachat-ui-cache-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -6,9 +6,9 @@ const ASSETS_TO_CACHE = [
   './style.css',
   './script.js',
   './site.webmanifest',
-  './favicon.ico',
-  './favicon-32x32.png',
-  './favicon-16x16.png',
+  './fav/favicon.ico',
+  './fav/favicon-32x32.png',
+  './fav/favicon-16x16.png',
   // Cache the Bootstrap and Marked CDN links for true offline use
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
   'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css',

@@ -7,12 +7,12 @@
   "theme_color": "#212529",
   "icons": [
     {
-      "src": "/aurachat/android-chrome-192x192.png",
+      "src": "/fav/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/aurachat/android-chrome-512x512.png",
+      "src": "/fav/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
